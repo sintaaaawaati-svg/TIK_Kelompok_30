@@ -1,0 +1,325 @@
+  <!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan Siswa Kelas XI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            primary: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca' },
+            success: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',500:'#10b981',600:'#059669',700:'#047857' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: flex; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse-soft { 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
+    .card-lulus { animation: pulse-soft 3s infinite ease-in-out; }
+    .btn-press:active { transform: scale(0.96); }
+    input:focus { outline: none; box-shadow: 0 0 0 3px rgba(99,102,241,0.2); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full bg-gray-50 font-sans text-gray-800 overflow-auto">
+  <div id="app" class="h-full w-full flex flex-col">
+   <!-- LOGIN PAGE -->
+   <div id="page-login" class="page active flex-col items-center justify-center h-full px-4 py-8">
+    <div class="w-full max-w-sm mx-auto">
+     <div class="text-center mb-8">
+      <div class="w-20 h-20 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-4">
+       <i data-lucide="graduation-cap" class="w-10 h-10 text-primary-600"></i>
+      </div>
+      <h1 id="el-school-name" class="text-xl font-bold text-gray-900">SMAN 9 KOTA CIREBON</h1>
+      <p class="text-sm text-gray-500 mt-1">Pengumuman Kelulusan Kelas XI</p>
+     </div>
+     <div class="bg-white rounded-3xl shadow-lg shadow-gray-200/60 p-6">
+      <h2 class="text-lg font-semibold mb-5 text-center">Masuk ke Akun</h2>
+      <div class="space-y-4">
+       <div>
+        <label class="text-xs font-medium text-gray-500 mb-1 block">Username / NISN</label> <input id="input-user" type="text" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm transition" placeholder="Masukkan NISN atau username">
+       </div>
+       <div class="relative">
+        <label class="text-xs font-medium text-gray-500 mb-1 block">Password</label> <input id="input-pass" type="password" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm transition pr-12" placeholder="Masukkan password"> <button id="btn-toggle-pass" class="absolute right-3 bottom-3 text-gray-400" type="button"><i data-lucide="eye" class="w-5 h-5"></i></button>
+       </div>
+       <div id="login-error" class="text-xs text-red-500 hidden"></div><button id="btn-login" class="btn-press w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition text-sm">Masuk</button>
+      </div>
+     </div>
+     <p class="text-xs text-gray-400 text-center mt-6">© 2025 Sistem Pengumuman Kelulusan</p>
+    </div>
+   </div><!-- STUDENT DASHBOARD -->
+   <div id="page-student" class="page flex-col h-full">
+    <header class="bg-white px-5 pt-6 pb-4 border-b border-gray-100">
+     <div class="flex items-center justify-between">
+      <div>
+       <p class="text-sm text-gray-500">Selamat datang,</p>
+       <h1 id="student-name" class="text-xl font-bold text-gray-900"></h1>
+      </div><button id="btn-logout-s" class="btn-press w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center"><i data-lucide="log-out" class="w-5 h-5 text-gray-500"></i></button>
+     </div>
+    </header>
+    <div class="flex-1 overflow-auto px-5 py-6 space-y-5">
+     <div class="card-lulus bg-gradient-to-br from-success-50 to-success-100 border border-success-200 rounded-3xl p-6 text-center">
+      <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center mb-4 shadow-sm">
+       <i data-lucide="check-circle" class="w-9 h-9 text-success-600"></i>
+      </div>
+      <h2 class="text-lg font-bold text-success-700">SELAMAT!</h2>
+      <p class="text-success-600 font-medium mt-1">Anda Dinyatakan <span class="font-extrabold">LULUS</span></p>
+      <p class="text-xs text-success-500 mt-2">Tahun Ajaran 2024/2025</p>
+     </div>
+     <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+      <h3 class="font-semibold text-sm mb-3">Data Diri</h3>
+      <div class="space-y-2 text-sm">
+       <div class="flex justify-between"><span class="text-gray-500">NISN</span><span id="s-nisn" class="font-medium"></span>
+       </div>
+       <div class="flex justify-between"><span class="text-gray-500">Kelas</span><span class="font-medium">XI</span>
+       </div>
+      </div>
+     </div><button id="btn-download-pdf" class="btn-press w-full py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary-200 transition"> <i data-lucide="download" class="w-5 h-5"></i> Unduh Surat Keterangan Lulus (PDF) </button>
+    </div>
+   </div><!-- ADMIN DASHBOARD -->
+   <div id="page-admin" class="page flex-col h-full">
+    <header class="bg-white px-5 pt-6 pb-4 border-b border-gray-100">
+     <div class="flex items-center justify-between">
+      <div>
+       <p class="text-sm text-gray-500">Dashboard</p>
+       <h1 class="text-xl font-bold text-gray-900">Admin Panel</h1>
+      </div><button id="btn-logout-a" class="btn-press w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center"><i data-lucide="log-out" class="w-5 h-5 text-gray-500"></i></button>
+     </div>
+    </header>
+    <div class="flex-1 overflow-auto px-4 py-5">
+     <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="bg-primary-50 rounded-2xl p-4 text-center">
+       <p class="text-2xl font-bold text-primary-700">10</p>
+       <p class="text-xs text-primary-500 mt-1">Total Siswa</p>
+      </div>
+      <div class="bg-success-50 rounded-2xl p-4 text-center">
+       <p class="text-2xl font-bold text-success-700">10</p>
+       <p class="text-xs text-success-500 mt-1">Lulus</p>
+      </div>
+     </div>
+     <h3 class="font-semibold text-sm mb-3">Daftar Siswa</h3>
+     <div id="admin-list" class="space-y-3"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+const { jsPDF } = window.jspdf;
+
+const CONFIG = {
+  school_name: "SMAN 9 KOTA CIREBON",
+  principal_name: "Dr. Suharto, M.Pd."
+};
+
+const students = [
+  { id:1, nisn:"0012345601", name:"Aisyah Putri Ramadhani", pass:"siswa01", grades:{Matematika:88,BahasaIndonesia:85,BahasaInggris:90,IPA:87,IPS:82} },
+  { id:2, nisn:"0012345602", name:"Budi Santoso", pass:"siswa02", grades:{Matematika:78,BahasaIndonesia:80,BahasaInggris:75,IPA:82,IPS:79} },
+  { id:3, nisn:"0012345603", name:"Citra Dewi Lestari", pass:"siswa03", grades:{Matematika:92,BahasaIndonesia:89,BahasaInggris:94,IPA:91,IPS:88} },
+  { id:4, nisn:"0012345604", name:"Dimas Adi Pratama", pass:"siswa04", grades:{Matematika:74,BahasaIndonesia:77,BahasaInggris:70,IPA:73,IPS:80} },
+  { id:5, nisn:"0012345605", name:"Eva Nurhaliza", pass:"siswa05", grades:{Matematika:85,BahasaIndonesia:88,BahasaInggris:82,IPA:86,IPS:84} },
+  { id:6, nisn:"0012345606", name:"Farhan Maulana", pass:"siswa06", grades:{Matematika:80,BahasaIndonesia:76,BahasaInggris:78,IPA:81,IPS:77} },
+  { id:7, nisn:"0012345607", name:"Gita Savitri", pass:"siswa07", grades:{Matematika:90,BahasaIndonesia:92,BahasaInggris:88,IPA:89,IPS:91} },
+  { id:8, nisn:"0012345608", name:"Hendra Wijaya", pass:"siswa08", grades:{Matematika:72,BahasaIndonesia:75,BahasaInggris:68,IPA:70,IPS:74} },
+  { id:9, nisn:"0012345609", name:"Intan Permata Sari", pass:"siswa09", grades:{Matematika:86,BahasaIndonesia:84,BahasaInggris:89,IPA:85,IPS:83} },
+  { id:10, nisn:"0012345610", name:"Joko Prabowo", pass:"siswa10", grades:{Matematika:77,BahasaIndonesia:79,BahasaInggris:73,IPA:76,IPS:81} }
+];
+
+const adminCred = { username:"admin", password:"admin123" };
+let currentUser = null;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  lucide.createIcons();
+}
+
+// Login
+document.getElementById('btn-toggle-pass').addEventListener('click', function() {
+  const inp = document.getElementById('input-pass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+
+document.getElementById('btn-login').addEventListener('click', function() {
+  const user = document.getElementById('input-user').value.trim();
+  const pass = document.getElementById('input-pass').value.trim();
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+
+  if (!user || !pass) { errEl.textContent = 'Username dan password harus diisi.'; errEl.classList.remove('hidden'); return; }
+
+  if (user === adminCred.username && pass === adminCred.password) {
+    currentUser = { role:'admin' };
+    renderAdmin();
+    showPage('page-admin');
+    return;
+  }
+
+  const student = students.find(s => (s.nisn === user || s.name.toLowerCase() === user.toLowerCase()) && s.pass === pass);
+  if (student) {
+    currentUser = { role:'student', data: student };
+    document.getElementById('student-name').textContent = student.name;
+    document.getElementById('s-nisn').textContent = student.nisn;
+    showPage('page-student');
+  } else {
+    errEl.textContent = 'Username atau password salah.'; errEl.classList.remove('hidden');
+  }
+});
+
+// Logout
+document.getElementById('btn-logout-s').addEventListener('click', () => { currentUser=null; showPage('page-login'); });
+document.getElementById('btn-logout-a').addEventListener('click', () => { currentUser=null; showPage('page-login'); });
+
+// Admin render
+function renderAdmin() {
+  const container = document.getElementById('admin-list');
+  container.innerHTML = students.map((s,i) => `
+    <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-3">
+      <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+        <span class="text-sm font-bold text-primary-600">${i+1}</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm truncate">${s.name}</p>
+        <p class="text-xs text-gray-400">${s.nisn}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs bg-success-50 text-success-700 px-2 py-1 rounded-full font-medium">Lulus</span>
+        <button class="btn-press w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center" onclick="generatePDF(students[${i}])"><i data-lucide="download" class="w-4 h-4 text-primary-600"></i></button>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// PDF Download
+document.getElementById('btn-download-pdf').addEventListener('click', () => {
+  if (currentUser && currentUser.data) generatePDF(currentUser.data);
+});
+
+function generatePDF(student) {
+  const doc = new jsPDF();
+  const w = doc.internal.pageSize.getWidth();
+
+  // Header
+  doc.setFontSize(14);
+  doc.setFont(undefined,'bold');
+  doc.text(CONFIG.school_name.toUpperCase(), w/2, 20, {align:'center'});
+  doc.setFontSize(9);
+  doc.setFont(undefined,'normal');
+  doc.text('Jl. Pendidikan No. 1, Kota Nusantara', w/2, 26, {align:'center'});
+  doc.setLineWidth(0.5);
+  doc.line(20, 30, w-20, 30);
+
+  // Title
+  doc.setFontSize(13);
+  doc.setFont(undefined,'bold');
+  doc.text('SURAT KETERANGAN LULUS', w/2, 42, {align:'center'});
+  doc.setFontSize(9);
+  doc.setFont(undefined,'normal');
+  doc.text('No: SKL/XI/2025/' + student.id.toString().padStart(3,'0'), w/2, 48, {align:'center'});
+
+  // Photo placeholder
+  doc.setDrawColor(180);
+  doc.rect(w/2-15, 54, 30, 36);
+  doc.setFontSize(7);
+  doc.text('FOTO', w/2, 74, {align:'center'});
+
+  // Data
+  let y = 98;
+  doc.setFontSize(10);
+  doc.text('Nama', 30, y); doc.text(': ' + student.name, 70, y); y+=7;
+  doc.text('NISN', 30, y); doc.text(': ' + student.nisn, 70, y); y+=7;
+  doc.text('Kelas', 30, y); doc.text(': XI', 70, y); y+=12;
+
+  // Statement
+  doc.text('Berdasarkan hasil evaluasi akhir tahun ajaran 2024/2025, siswa tersebut di atas', 30, y);
+  y+=6;
+  doc.text('dinyatakan:', 30, y); y+=8;
+  doc.setFontSize(14);
+  doc.setFont(undefined,'bold');
+  doc.text('L U L U S', w/2, y, {align:'center'}); y+=12;
+
+  // Grades table
+  doc.setFontSize(10);
+  doc.setFont(undefined,'bold');
+  doc.text('Daftar Nilai:', 30, y); y+=7;
+  doc.setFont(undefined,'normal');
+  doc.setFontSize(9);
+  const subjects = Object.entries(student.grades);
+  subjects.forEach(([subj, val], idx) => {
+    const label = subj.replace(/([A-Z])/g, ' $1').trim();
+    doc.text(`${idx+1}. ${label}`, 35, y);
+    doc.text(`: ${val}`, 100, y);
+    y += 6;
+  });
+
+  // Signature
+  y += 15;
+  doc.setFontSize(9);
+  doc.text('Kota Nusantara, 15 Juni 2025', w-70, y); y+=6;
+  doc.text('Kepala Sekolah,', w-70, y); y+=20;
+  doc.setFont(undefined,'bold');
+  doc.text(CONFIG.principal_name, w-70, y); y+=5;
+  doc.setFont(undefined,'normal');
+  doc.text('NIP. 196501011990031001', w-70, y);
+
+  doc.save(`SKL_${student.nisn}_${student.name.replace(/\s/g,'_')}.pdf`);
+}
+
+// Element SDK
+const defaultConfig = {
+  school_name: "SMAN 9 KOTA CIREBON",
+  principal_name: "Dr. Suharto, M.Pd.",
+  background_color: "#f9fafb",
+  surface_color: "#ffffff",
+  text_color: "#1f2937",
+  primary_color: "#4f46e5",
+  accent_color: "#059669"
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+  CONFIG.school_name = c.school_name;
+  CONFIG.principal_name = c.principal_name;
+  document.getElementById('el-school-name').textContent = c.school_name;
+  document.body.style.backgroundColor = c.background_color;
+  document.body.style.color = c.text_color;
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
+      { get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
+      { get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
+      { get:()=>config.primary_color||defaultConfig.primary_color, set:(v)=>{config.primary_color=v;window.elementSdk.setConfig({primary_color:v})} },
+      { get:()=>config.accent_color||defaultConfig.accent_color, set:(v)=>{config.accent_color=v;window.elementSdk.setConfig({accent_color:v})} }
+    ],
+    borderables: [],
+    fontEditable: { get:()=>config.font_family||'Plus Jakarta Sans', set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
+    fontSizeable: { get:()=>config.font_size||16, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["school_name", config.school_name || defaultConfig.school_name],
+    ["principal_name", config.principal_name || defaultConfig.principal_name]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0458822dd8ff8fc',t:'MTc4MDIyNTgyMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
